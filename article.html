@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etnomatematika Rumah Adat Boyang — Suku Mandar, Kabupaten Majene</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+<style>
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(35px) scale(0.98); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes pageLeave {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-35px) scale(0.98); filter: blur(3px); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes softZoom {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.page-transition { animation: pageEnter 650ms ease both; }
+.page-transition.is-leaving { animation: pageLeave 450ms ease both; }
+
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 450ms ease;
+  z-index: 9999;
+}
+
+.page-overlay.is-active { background: rgba(24, 24, 27, 0.08); }
+
+header { animation: fadeSlideUp 650ms ease both; }
+
+main {
+  animation: fadeSlideUp 850ms ease both;
+  animation-delay: 120ms;
+}
+
+footer {
+  animation: fadeSlideUp 900ms ease both;
+  animation-delay: 180ms;
+}
+
+figure,
+.box,
+#mini-panorama {
+  animation: softZoom 800ms ease both;
+}
+
+.pressable {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pressable:active { transform: scale(0.97); }
+
+body.menu-open { overflow: hidden; }
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 110px 24px 24px;
+  background: #f7f1e8;
+  border-right: 1px solid rgba(180, 83, 9, 0.25);
+  box-shadow: 20px 0 50px rgba(120, 53, 15, 0.15);
+  transform: translateX(-100%);
+  transition: transform 350ms ease;
+  z-index: 48;
+}
+
+.side-menu.open { transform: translateX(0); }
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 350ms ease;
+  z-index: 40;
+}
+
+.menu-backdrop.open {
+  background: rgba(24, 24, 27, 0.25);
+  pointer-events: auto;
+}
+
+.menu-link {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+  transition: 250ms ease;
+}
+
+.menu-link:hover {
+  background: #fef3c7;
+  color: #92400e;
+  transform: translateX(4px);
+}
+
+.content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #92400e;
+  border-bottom: 4px solid #b45309;
+  padding-bottom: 10px;
+  margin-top: 45px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.content h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #b45309;
+  border-left: 6px solid #b45309;
+  padding-left: 14px;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+
+.content p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  color: #27272a;
+  text-align: justify;
+}
+
+.content ul,
+.content ol {
+  margin-left: 24px;
+  margin-bottom: 18px;
+}
+
+.content ul { list-style-type: disc; }
+.content ol { list-style-type: decimal; }
+
+.content li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.box,
+.concept-source {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-left: 6px solid #b45309;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+  color: #451a03;
+}
+
+.formula-inline { margin: 20px 0; }
+
+.formula-inline .math {
+  font-size: 1.08rem;
+  margin: 12px 0 18px;
+}
+
+figure { margin: 25px 0; }
+
+figure img {
+  width: 100%;
+  max-width: 760px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+figure img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 20px 45px rgba(120, 53, 15, 0.2);
+}
+
+figcaption {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #92400e;
+  margin-top: 10px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+#mini-panorama {
+  width: 100%;
+  height: 450px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+  margin: 20px 0;
+}
+
+@media (max-width: 640px) {
+  .content h2 { font-size: 1.55rem; }
+  .content h3 { font-size: 1.25rem; }
+  .content p { font-size: 1rem; }
+  #mini-panorama { height: 320px; }
+}
+</style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition">
+
+<header class="sticky top-0 z-50 bg-[#f7f1e8]/95 backdrop-blur-md border-b border-amber-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-4">
+      <button 
+        id="menuBtn" 
+        type="button"
+        class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+        aria-label="Buka menu"
+      >
+        <span id="menuIcon" class="text-3xl leading-none">☰</span>
+      </button>
+
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-zinc-900">Rumah Adat Majene</h1>
+        <p class="text-xs tracking-[0.25em] text-amber-700">Boyang Mandar</p>
+      </div>
+    </div>
+
+    <img src="assets/images/logo.png" alt="Logo" class="h-12 w-12 object-contain">
+  </div>
+</header>
+
+<div id="menuBackdrop" class="menu-backdrop"></div>
+
+<aside id="mobileMenu" class="side-menu">
+  <nav class="flex flex-col gap-3 text-sm">
+    <a href="index.html" class="menu-link">Beranda</a>
+    <a href="vtour.html" class="menu-link">Tur Virtual</a>
+    <a href="article.html" class="menu-link">Artikel Matematika</a>
+    <a href="projectivegeometri.html" class="menu-link">Projective Geometry</a>
+    <a href="3dmodel.html" class="menu-link">3D Desain</a>
+    <a href="video.html" class="menu-link">Video Drone</a>
+  </nav>
+</aside>
+
+<main class="max-w-5xl mx-auto px-6 py-12 content">
+
+  <section class="text-center mb-14">
+    <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-sm md:text-base font-semibold tracking-[0.25em] text-amber-800 mb-6 text-center">
+      ETNOMATEMATIKA RUMAH ADAT MAJENE
+    </p>
+
+    <h1 class="text-4xl md:text-6xl font-extrabold text-amber-900 leading-tight mb-6">
+      Etnomatematika Rumah Adat Boyang — Suku Mandar, Kabupaten Majene
+    </h1>
+
+    <p class="text-lg md:text-xl text-amber-800 max-w-4xl mx-auto leading-relaxed text-center">
+      Rumah Adat Boyang bukan sekadar hunian, tetapi wujud keselarasan antara budaya Mandar, alam, dan logika matematis.
+    </p>
+  </section>
+
+  <h2>1. Pendahuluan</h2>
+
+  <p>
+    Rumah Adat Boyang merupakan warisan arsitektur tradisional Suku Mandar yang tumbuh di wilayah Majene dan Polewali Mandar, Sulawesi Barat. Bangunan ini dibangun dengan sistem panggung yang beradaptasi dengan kondisi pesisir dan perbukitan. Boyang tidak hanya berfungsi sebagai tempat tinggal, tetapi juga menjadi simbol tatanan sosial dan spiritual yang berlandaskan keseimbangan antara manusia, alam, dan Tuhan.
+  </p>
+
+  <p>
+    Dalam perspektif etnomatematika, setiap elemen Boyang mencerminkan penerapan konsep-konsep matematika seperti geometri, proporsi, simetri, kesebangunan, dan pola bilangan. Nilai-nilai ini tidak diajarkan secara tertulis, melainkan diwariskan melalui praktik arsitektur dan kearifan lokal masyarakat Mandar.
+  </p>
+
+  <figure>
+    <img src="assets/images/main_img.jpg" alt="Tampak depan Rumah Adat Boyang Majene">
+    <figcaption>Visualisasi tampak depan Rumah Adat Boyang di Majene, menonjolkan keseimbangan simetri dan proporsi geometris.</figcaption>
+  </figure>
+
+  <h2>2. Atap Segitiga — Simbol Dunia Atas dan Keseimbangan Alam</h2>
+
+  <p class="concept-source">
+    <strong>Ditemukan pada:</strong> bagian atap Rumah Adat Boyang.
+  </p>
+
+  <p>
+    Atap Boyang berbentuk pelana menyerupai segitiga sama kaki. Secara struktural, bentuk ini memudahkan aliran air hujan serta memperkuat kestabilan bangunan terhadap angin pantai. Geometri segitiga ini juga mencerminkan keseimbangan kosmis: titik puncak melambangkan Tuhan, sementara kedua sisi bawah mewakili alam dan manusia yang saling berhubungan.
+  </p>
+
+  <p>
+    Dalam matematika, bentuk atap ini dapat dijelaskan melalui konsep luas dan sudut kemiringan. Misalkan panjang alas 10 meter dan tinggi 4 meter.
+  </p>
+
+  <div class="box">
+    <p><strong>Luas segitiga:</strong></p>
+    <p class="math">$$L = \frac{1}{2} \times 10 \times 4 = 20\,m^2$$</p>
+
+    <p><strong>Sudut kemiringan:</strong></p>
+    <p class="math">$$\tan \theta = \frac{4}{5}$$</p>
+    <p class="math">$$\theta = 38,66^\circ$$</p>
+
+    <p>Nilai ini menunjukkan sudut ideal yang membuat air cepat mengalir dan angin tidak menekan terlalu keras.</p>
+  </div>
+
+  <h2>3. Tiang Balok — Penopang Kekuatan dan Simetri Struktur</h2>
+
+  <p class="concept-source">
+    <strong>Ditemukan pada:</strong> tiang penyangga Rumah Adat Boyang.
+  </p>
+
+  <p>
+    Tiang-tiang Boyang terbuat dari kayu ulin atau kayu besi yang kokoh. Jumlahnya ganjil, biasanya 21 atau 25, karena angka ganjil dianggap membawa keberkahan. Tiang disusun secara simetris dalam pola kisi-kisi yang mencerminkan keseimbangan dan stabilitas. Dari segi geometri, bentuk tiang menyerupai prisma segi empat atau balok.
+  </p>
+
+  <div class="box">
+    <p><strong>Volume tiang berbentuk balok:</strong></p>
+    <p class="math">$$V = p \times l \times t$$</p>
+    <p class="math">$$V = 0,3 \times 0,3 \times 3 = 0,27\,m^3$$</p>
+  </div>
+
+  <p>
+    Tiang depan melambangkan kehormatan, tiang tengah melambangkan kehidupan, dan tiang belakang menggambarkan keturunan. Simetri antar tiang bukan hanya menjaga keseimbangan beban, tetapi juga menggambarkan struktur sosial masyarakat Mandar.
+  </p>
+
+  <h2>4. Dinding Lasugi — Pola Belah Ketupat dan Kesebangunan</h2>
+
+  <p class="concept-source">
+    <strong>Ditemukan pada:</strong> dinding atau anyaman <em>lasugi</em>.
+  </p>
+
+  <p>
+    Dinding Boyang disebut <em>lasugi</em>, terbuat dari anyaman bambu atau papan kayu yang membentuk pola belah ketupat. Pola ini menjadi simbol keterikatan masyarakat Mandar yang saling menopang. Dalam matematika, belah ketupat memiliki dua pasang sisi sama panjang dan diagonal yang berpotongan tegak lurus.
+  </p>
+
+  <div class="box">
+    <p><strong>Luas belah ketupat:</strong></p>
+    <p class="math">$$L = \frac{1}{2} \times d_1 \times d_2$$</p>
+    <p>Jika \(d_1 = 20\) cm dan \(d_2 = 10\) cm, maka:</p>
+    <p class="math">$$L = \frac{1}{2} \times 20 \times 10 = 100\,cm^2$$</p>
+  </div>
+
+  <p>
+    Pola anyaman <em>lasugi</em> memperlihatkan pengulangan dan simetri lipat, dua konsep penting dalam geometri transformasi.
+  </p>
+
+  <h2>5. Tangga Tuka’ — Pola Bilangan Ganjil dan Keseimbangan Spiritual</h2>
+
+  <p class="concept-source">
+    <strong>Ditemukan pada:</strong> tangga atau <em>tuka’</em> Rumah Adat Boyang.
+  </p>
+
+  <p>
+    Tangga merupakan penghubung antara dunia bawah atau tanah dan dunia manusia atau ruang utama. Jumlah anak tangga Boyang selalu ganjil, seperti 7, 9, atau 11. Dalam tradisi Mandar, bilangan ganjil dianggap lebih sempurna karena melambangkan keseimbangan yang dinamis.
+  </p>
+
+  <div class="box">
+    <p><strong>Sudut kemiringan tangga:</strong></p>
+    <p class="math">$$\tan \theta = \frac{\text{tinggi}}{\text{alas}}$$</p>
+    <p>Jika tinggi = 2,5 m dan alas = 3 m, maka:</p>
+    <p class="math">$$\tan \theta = 0,833$$</p>
+    <p class="math">$$\theta = 39,8^\circ$$</p>
+
+    <p><strong>Tinggi tiap anak tangga:</strong></p>
+    <p class="math">$$\frac{2,5}{9} = 0,277\,m$$</p>
+  </div>
+
+  <p>
+    Secara matematis, bentuk tangga memuat deret aritmetika karena setiap anak tangga memiliki tinggi yang sama. Filosofinya, setiap langkah menaiki tangga Boyang adalah simbol kenaikan derajat hidup.
+  </p>
+
+  <h2>6. Lantai Persegi Panjang — Ruang Aktivitas dan Kesebandingan</h2>
+
+  <p class="concept-source">
+    <strong>Ditemukan pada:</strong> lantai utama Rumah Adat Boyang.
+  </p>
+
+  <p>
+    Lantai Boyang berbentuk persegi panjang yang disusun dari papan kayu sejajar. Ukurannya proporsional agar aktivitas keluarga dapat berlangsung harmonis. Proporsi panjang dan lebar lantai juga menentukan sirkulasi udara dan pencahayaan alami di dalam rumah.
+  </p>
+
+  <div class="box">
+    <p><strong>Luas lantai:</strong></p>
+    <p class="math">$$L = p \times l$$</p>
+    <p class="math">$$L = 12 \times 8 = 96\,m^2$$</p>
+  </div>
+
+  <p>
+    Bentuk persegi panjang menegaskan prinsip kesebandingan dan keteraturan. Panjang rumah melambangkan perjalanan hidup, sedangkan lebarnya menggambarkan keluasan hati.
+  </p>
+
+  <h2>7. Visualisasi Interaktif Panorama 360°</h2>
+
+  <p>
+    Gunakan mouse atau sentuhan untuk menelusuri panorama Rumah Adat Boyang secara imersif.
+  </p>
+
+  <div id="mini-panorama"></div>
+
+  <h2>8. Kesimpulan</h2>
+
+  <p>
+    Kajian etnomatematika pada Rumah Adat Boyang Suku Mandar menunjukkan keterpaduan antara logika matematis dan nilai budaya. Geometri, simetri, dan proporsi tidak hanya digunakan untuk membangun struktur yang kokoh, tetapi juga untuk menegaskan makna spiritual dan sosial.
+  </p>
+
+  <p>
+    Boyang adalah representasi konkret bahwa matematika tumbuh bersama budaya. Setiap bentuk bangunan, mulai dari atap, tiang, dinding, tangga, hingga lantai memperlihatkan bahwa konsep matematika hadir secara nyata dalam kehidupan masyarakat Mandar.
+  </p>
+
+  <h2>9. Saran</h2>
+
+  <p>
+    Penelitian lanjutan dapat mengkaji proporsi estetika dan perbandingan skala tradisional Boyang. Guru dan siswa disarankan melakukan observasi langsung untuk memahami penerapan konsep matematika dalam konteks budaya lokal.
+  </p>
+
+  <p>
+    Pemerintah daerah juga perlu mendukung pelestarian Boyang sebagai laboratorium hidup pembelajaran etnomatematika.
+  </p>
+
+</main>
+
+<footer class="mt-20 bg-zinc-900 text-zinc-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+    <p>© 2025 · Etnomatematika Rumah Adat Boyang Mandar, Majene</p>
+
+    <p>
+      <a 
+        href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" 
+        target="_blank"
+        class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
+      >
+        Benteng Somba Opu
+      </a>
+    </p>
+  </div>
+</footer>
+
+<div id="pageOverlay" class="page-overlay"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const overlay = document.getElementById("pageOverlay");
+  const menuBtn = document.getElementById("menuBtn");
+  const menuIcon = document.getElementById("menuIcon");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuBackdrop = document.getElementById("menuBackdrop");
+
+  if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+    menuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      mobileMenu.classList.toggle("open");
+      menuBackdrop.classList.toggle("open");
+      body.classList.toggle("menu-open");
+
+      menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+    });
+
+    menuBackdrop.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      body.classList.remove("menu-open");
+      menuIcon.textContent = "☰";
+    });
+  }
+
+  const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+  links.forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (!href || href.startsWith("javascript:")) return;
+
+      e.preventDefault();
+
+      body.classList.add("is-leaving");
+      if (overlay) overlay.classList.add("is-active");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 420);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("is-leaving");
+    body.classList.remove("menu-open");
+    if (overlay) overlay.classList.remove("is-active");
+  });
+
+  if (typeof pannellum !== "undefined") {
+    pannellum.viewer("mini-panorama", {
+      type: "equirectangular",
+      panorama: "assets/360_images/image0.jpg",
+      autoLoad: true,
+      showZoomCtrl: true,
+      compass: false,
+      hfov: 110,
+      pitch: 0,
+      yaw: 0
+    });
+  }
+});
+</script>
+
+</body>
+</html>
